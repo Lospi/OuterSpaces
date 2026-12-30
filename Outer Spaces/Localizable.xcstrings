@@ -33,10 +33,40 @@
   },
   "Return after %lld minutes": {
     "localizations": {
+      "en": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Return after %lld minute"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Return after %lld minutes"
+              }
+            }
+          }
+        }
+      },
       "pt-BR": {
-        "stringUnit": {
-          "state": "translated",
-          "value": "Voltar após %lld minutos"
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Voltar após %lld minuto"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Voltar após %lld minutos"
+              }
+            }
+          }
         }
       }
     }
