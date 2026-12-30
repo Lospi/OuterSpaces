@@ -17,7 +17,7 @@ final class FocusReturnCoordinator: ObservableObject {
         let presets = FocusViewModel.shared
         controller = FocusReturnController(
             readSnapshot: { try spaces.refreshSnapshot() },
-            readSession: { await status.refreshCurrentFilter(); return status.filterState },
+            readSession: { await status.refreshCurrentFilter() },
             apply: { focus, isCurrent in
                 try await SettingsViewModel.shared.updateSpacesOnScreen(focus: focus, onlyInactive: true, isCurrent: isCurrent)
             },

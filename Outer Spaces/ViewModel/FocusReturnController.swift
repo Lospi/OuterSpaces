@@ -20,7 +20,7 @@ final class FocusReturnController: ObservableObject {
     private var operation: UUID?
     private let now: @MainActor () -> Date
     private let readSnapshot: @MainActor () async throws -> ManagedDisplaySpacesSnapshot
-    private let readSession: @MainActor () async -> FocusFilterState
+    private let readSession: @MainActor () async -> FocusFilterState?
     private let apply: @MainActor (Focus, @escaping @MainActor () -> Bool) async throws -> Void
     private let report: @MainActor (Error) -> Void
 
@@ -38,7 +38,7 @@ final class FocusReturnController: ObservableObject {
 
     init(now: @escaping @MainActor () -> Date = Date.init,
          readSnapshot: @escaping @MainActor () async throws -> ManagedDisplaySpacesSnapshot,
-         readSession: @escaping @MainActor () async -> FocusFilterState,
+         readSession: @escaping @MainActor () async -> FocusFilterState?,
          apply: @escaping @MainActor (Focus, @escaping @MainActor () -> Bool) async throws -> Void,
          report: @escaping @MainActor (Error) -> Void) {
         self.now = now
@@ -149,6 +149,7 @@ final class FocusReturnController: ObservableObject {
               let target = preset, target.autoReturn.enabled else { return }
         let token = UUID()
         let expectedRevision = revision
+        let pendingDeadline = deadline
         operation = token
         deadline = nil
         remainingSeconds = nil
@@ -160,6 +161,14 @@ final class FocusReturnController: ObservableObject {
         do {
             let freshSession = await readSession()
             guard isCurrent() else { return }
+            guard let freshSession else {
+                // A newer read owns the decision. Keep the deadline so an unchanged
+                // Focus can revalidate on the next tick without a second full delay.
+                operation = nil
+                deadline = pendingDeadline
+                reconcile()
+                return
+            }
             update(session: freshSession, presets: presets, snapshot: snapshot)
             guard isCurrent() else { return }
             let freshSnapshot = try await readSnapshot()
@@ -203,7 +212,7 @@ final class FocusReturnController: ObservableObject {
         sleeping = true
         invalidate()
         setPhase(.idle)
-        let freshSession = await readSession()
+        let freshSession = await readSession() ?? session
         let sessionRevision = revision
         do {
             let freshSnapshot = try await readSnapshot()

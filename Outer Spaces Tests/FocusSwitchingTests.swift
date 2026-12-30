@@ -195,7 +195,8 @@ struct FocusSwitchingTests {
         while continuation == nil { await Task.yield() }
         try await model.receiveFilter(presetID: preset.id)
         continuation?.resume(returning: nil)
-        await refresh.value
+        let staleResult = await refresh.value
+        #expect(staleResult == nil)
         #expect(model.activePresetID == preset.id)
     }
 

@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import Testing
 @testable import Outer_Spaces
@@ -187,6 +188,53 @@ struct FocusReturnTests {
         await f.controller.returnNow()
         #expect(f.calls == 0)
         #expect(f.controller.phase == .idle)
+    }
+
+    @Test("Expiry cannot switch on a cached preset while a newer poll is pending", arguments: [true, false])
+    func pollSupersedesExpiry(focusEnds: Bool) async throws {
+        let f = ReturnFixture()
+        f.depart()
+        let suite = "FocusReturnTests-\(UUID())"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let (reads, pending) = AsyncStream<CheckedContinuation<UUID?, Never>>.makeStream()
+        var iterator = reads.makeAsyncIterator()
+        var suspendReads = true
+        let status = FocusStatusViewModel(defaults: defaults, startsAutomatically: false,
+            status: { (.authorized, !focusEnds) },
+            currentFilter: {
+                if !suspendReads { return focusEnds ? nil : f.focus.id }
+                return await withCheckedContinuation { pending.yield($0) }
+            }, presets: { [f.focus] }, apply: { _, _ in })
+        try await status.receiveFilter(presetID: f.focus.id)
+        let controller = FocusReturnController(now: { f.time }, readSnapshot: { f.snapshot },
+            readSession: { await status.refreshCurrentFilter() },
+            apply: { _, _ in
+                f.calls += 1
+                f.snapshot.activeSpaceIDsByDisplay["A"] = f.a.spaceID
+            }, report: { _ in f.errors += 1 })
+        let observation = status.$filterState.sink { session in
+            controller.update(session: session, presets: [f.focus], snapshot: f.snapshot)
+        }
+        defer { observation.cancel() }
+
+        f.time = try #require(controller.deadline)
+        let expiry = Task { await controller.tick() }
+        let expiryRead = try #require(await iterator.next())
+        let poll = Task { await status.pollFocus() }
+        let pollRead = try #require(await iterator.next())
+        suspendReads = false
+        expiryRead.resume(returning: nil)
+        await expiry.value
+        #expect(f.calls == 0)
+        #expect(!controller.isPaused)
+
+        pollRead.resume(returning: focusEnds ? nil : f.focus.id)
+        await poll.value
+        await controller.tick()
+        #expect(f.calls == (focusEnds ? 0 : 1))
+        #expect(controller.phase == .idle)
+        #expect(f.errors == 0)
     }
 
     @Test func staleReturnCannotSwitchAfterDeactivation() async {

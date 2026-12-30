@@ -66,23 +66,24 @@ class FocusStatusViewModel: ObservableObject {
 
     deinit { focusTimer?.invalidate() }
 
+    /// A superseded read returns nil, even if the last published preset is still cached.
     @discardableResult
-    func refreshCurrentFilter() async -> Bool {
+    func refreshCurrentFilter() async -> FocusFilterState? {
         let request = UUID()
         refreshID = request
         let revision = filterRevision
         do {
             let id = try await currentFilter()
-            guard refreshID == request, filterRevision == revision else { return false }
+            guard refreshID == request, filterRevision == revision else { return nil }
             setFilterState(id.map(FocusFilterState.preset) ?? .unconfigured)
             if id == nil { lastMappedApplicationID = nil }
             await refreshActivity()
-            return true
+            return refreshID == request ? filterState : nil
         } catch {
-            guard refreshID == request, filterRevision == revision else { return false }
+            guard refreshID == request, filterRevision == revision else { return nil }
             setFilterState(.unknown)
             Logger.shared.logError("Could not read current Focus filter: \(error)")
-            return false
+            return .unknown
         }
     }
 
@@ -114,7 +115,7 @@ class FocusStatusViewModel: ObservableObject {
         guard !focusPollInFlight else { return }
         focusPollInFlight = true
         defer { focusPollInFlight = false }
-        guard await refreshCurrentFilter(), let presetID = activePresetID,
+        guard case let .preset(presetID) = await refreshCurrentFilter(),
               lastMappedApplicationID != presetID else { return }
         lastMappedApplicationID = presetID
         do {
