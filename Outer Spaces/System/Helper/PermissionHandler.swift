@@ -2,6 +2,30 @@ import Carbon
 import Cocoa
 import SwiftUI
 
+enum SpaceControlPermission {
+    static var requiresSystemControl: Bool {
+        if #available(macOS 27.3, *) { return true }
+        return false
+    }
+
+    // Per-app Accessibility can report trust even when macOS blocks the global
+    // Mission Control keystroke. Recheck at switch time, including after a grant.
+    static func isGranted(
+        requiresSystemControl: Bool = requiresSystemControl,
+        trusted: () -> Bool = { AXIsProcessTrusted() },
+        canPostEvents: () -> Bool = { CGPreflightPostEventAccess() }
+    ) -> Bool {
+        trusted() && (!requiresSystemControl || canPostEvents())
+    }
+
+    static var instructions: String {
+        if requiresSystemControl {
+            return String(localized: "In Privacy & Security → System & App Protection Override, allow \(Constants.AppInfo.displayName) to control the entire Mac. App-specific access cannot switch desktops.")
+        }
+        return String(localized: "Allow \(Constants.AppInfo.displayName) in Privacy & Security → Accessibility.")
+    }
+}
+
 @MainActor
 class PermissionHandler: ObservableObject {
     @Published var hasAccessibilityPermission = false
@@ -12,7 +36,7 @@ class PermissionHandler: ObservableObject {
 
     init() { checkAccessibilityPermission() }
 
-    func checkAccessibilityPermission() { hasAccessibilityPermission = AXIsProcessTrusted() }
+    func checkAccessibilityPermission() { hasAccessibilityPermission = SpaceControlPermission.isGranted() }
 
     static func automationStatus(
         prompt: Bool,
@@ -51,8 +75,9 @@ class PermissionHandler: ObservableObject {
     }
 
     func openAccessibilitySettings() {
-        openSettings("Privacy_Accessibility")
-        requestAccessibilityPermission()
+        if !SpaceControlPermission.isGranted() { requestAccessibilityPermission() }
+        // The Accessibility pane on 27.3 only lists designated accessibility apps.
+        openSettings(SpaceControlPermission.requiresSystemControl ? nil : "Privacy_Accessibility")
     }
 
     func openAutomationSettings() {
@@ -64,8 +89,9 @@ class PermissionHandler: ObservableObject {
         }
     }
 
-    private func openSettings(_ pane: String) {
-        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(pane)") else { return }
+    private func openSettings(_ pane: String?) {
+        let query = pane.map { "?\($0)" } ?? ""
+        guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security\(query)") else { return }
         NSWorkspace.shared.open(url)
     }
 
@@ -92,7 +118,11 @@ struct AccessibilityPermissionModifier: ViewModifier {
         content.alert("Space Switching Error", isPresented: $handler.showingPermissionAlert) {
             switch handler.switchError {
             case .accessibilityNotGranted:
-                Button("Open Accessibility Settings", action: handler.openAccessibilitySettings)
+                if SpaceControlPermission.requiresSystemControl {
+                    Button("Open Privacy & Security", action: handler.openAccessibilitySettings)
+                } else {
+                    Button("Open Accessibility Settings", action: handler.openAccessibilitySettings)
+                }
             case .automationNotGranted:
                 Button("Allow Automation", action: handler.openAutomationSettings)
             case .transitionFailed, .invalidSpaceIndex:

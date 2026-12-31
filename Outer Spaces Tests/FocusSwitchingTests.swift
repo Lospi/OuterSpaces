@@ -44,6 +44,55 @@ struct FocusSwitchingTests {
         #expect(handler.showingPermissionAlert == false)
     }
 
+    @Test("Per-app trust cannot authorize a global desktop shortcut")
+    func scopedTrustAndRecovery() async throws {
+        var current = snapshot()
+        let target = current.allSpaces[1]
+        var canPost = false
+        var automationChecks = 0
+        var events = 0
+        let switcher = SpaceSwitcher(
+            snapshot: { current },
+            accessibility: {
+                SpaceControlPermission.isGranted(requiresSystemControl: true, trusted: { true },
+                                                 canPostEvents: { canPost })
+            },
+            automation: { automationChecks += 1; return 0 },
+            execute: { _ in events += 1; current.activeSpaceIDsByDisplay["main"] = "2" },
+            wait: {}
+        )
+        await #expect(throws: SpaceSwitchError.accessibilityNotGranted) {
+            try await switcher.switchToSpace(target)
+        }
+        #expect(automationChecks == 0)
+        #expect(events == 0)
+        canPost = true
+        try await switcher.switchToSpace(target)
+        #expect(automationChecks == 1)
+        #expect(events == 1)
+    }
+
+    @Test("Legacy Accessibility trust remains sufficient on older macOS")
+    func legacyAccessibility() {
+        #expect(SpaceControlPermission.isGranted(requiresSystemControl: false, trusted: { true },
+                                                canPostEvents: { false }))
+        #expect(!SpaceControlPermission.isGranted(requiresSystemControl: true, trusted: { false },
+                                                 canPostEvents: { true }))
+    }
+
+    @Test("Debug builds keep the release app's settings and updates isolated")
+    func developmentIdentity() {
+        #if DEBUG
+        #expect(Bundle.main.bundleIdentifier == "dev.lospi.Outer-Spaces.Development")
+        #expect(Constants.StorageKeys.suiteName == "dev.Lospi.OuterSpaces.Development")
+        #expect(!Constants.AppInfo.supportsUpdates)
+        #else
+        #expect(Bundle.main.bundleIdentifier == "dev.lospi.Outer-Spaces")
+        #expect(Constants.StorageKeys.suiteName == "dev.Lospi.OuterSpaces")
+        #expect(Constants.AppInfo.supportsUpdates)
+        #endif
+    }
+
     @Test("Automation denial prevents sending a key")
     func automationDenied() async {
         let current = snapshot()

@@ -13,7 +13,7 @@ struct OuterSpacesApp: App {
     @ObservedObject private var returnController = FocusReturnCoordinator.shared.controller
 
     private let updaterController = SPUStandardUpdaterController(
-        startingUpdater: !Constants.isRunningTests,
+        startingUpdater: Constants.AppInfo.supportsUpdates && !Constants.isRunningTests,
         updaterDelegate: nil,
         userDriverDelegate: nil
     )

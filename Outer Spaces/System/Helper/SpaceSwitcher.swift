@@ -25,8 +25,8 @@ enum SpaceSwitchError: Error, LocalizedError, Equatable {
         case .invalidSpaceIndex: return String(localized: "Only Desktop shortcuts 1–19 are supported.")
         case .invalidTarget(let id): return String(localized: "A preset target is unavailable. Refresh Spaces and edit the preset.") + " (\(id))"
         case .snapshotUnavailable: return String(localized: "The current desktop layout could not be read.")
-        case .accessibilityNotGranted: return String(localized: "Allow Outer Spaces in Privacy & Security → Accessibility.")
-        case .automationNotGranted(let code): return String(localized: "Allow Outer Spaces to control System Events in Privacy & Security → Automation.") + " (\(code))"
+        case .accessibilityNotGranted: return SpaceControlPermission.instructions
+        case .automationNotGranted(let code): return String(localized: "Allow \(Constants.AppInfo.displayName) to control System Events in Privacy & Security → Automation.") + " (\(code))"
         case .scriptFailed(let code, let message): return "\(message) (\(code))"
         case .transitionFailed(let id): return String(localized: "The desktop did not change. Check the Mission Control keyboard shortcuts.") + " (\(id))"
         case .stageManagerFailed(let code): return String(localized: "Stage Manager could not be updated.") + " (\(code))"
@@ -46,7 +46,7 @@ final class SpaceSwitcher {
     private let wait: @MainActor () async throws -> Void
 
     init(snapshot: @escaping @MainActor () async throws -> ManagedDisplaySpacesSnapshot = { try SpacesViewModel.shared.refreshSnapshot() },
-         accessibility: @escaping @MainActor () -> Bool = { AXIsProcessTrusted() },
+         accessibility: @escaping @MainActor () -> Bool = { SpaceControlPermission.isGranted() },
          automation: @escaping @MainActor () async throws -> Int = { try await PermissionHandler.automationStatus(prompt: false) },
          execute: @escaping @MainActor (String) throws -> Void = { try SpaceSwitcher.executeScript($0) },
          stageManager: @escaping @MainActor (Bool) throws -> Void = { try SpaceSwitcher.applyStageManager(enabled: $0) },

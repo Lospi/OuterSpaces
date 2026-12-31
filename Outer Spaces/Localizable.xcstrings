@@ -181,22 +181,22 @@
         }
       }
     },
-    "Allow Outer Spaces in Privacy & Security → Accessibility." : {
+    "Allow %@ in Privacy & Security → Accessibility." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permita o Outer Spaces em Privacidade e Segurança → Acessibilidade."
+            "value" : "Permita que %@ controle o Mac em Privacidade e Segurança → Acessibilidade."
           }
         }
       }
     },
-    "Allow Outer Spaces to control System Events in Privacy & Security → Automation." : {
+    "Allow %@ to control System Events in Privacy & Security → Automation." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Permita que o Outer Spaces controle o System Events em Privacidade e Segurança → Automação."
+            "value" : "Permita que %@ controle o System Events em Privacidade e Segurança → Automação."
           }
         }
       }
@@ -217,6 +217,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Não foi possível atualizar o Organizador Visual."
+          }
+        }
+      }
+    },
+    "In Privacy & Security → System & App Protection Override, allow %@ to control the entire Mac. App-specific access cannot switch desktops." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em Privacidade e Segurança → Ignorar Proteção do Sistema e dos Apps, permita que %@ controle todo o Mac. O acesso a apps específicos não permite trocar de mesa."
+          }
+        }
+      }
+    },
+    "Open Privacy & Security" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Privacidade e Segurança"
+          }
+        }
+      }
+    },
+    "System & App Protection Override" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorar Proteção do Sistema e dos Apps"
           }
         }
       }
@@ -327,12 +357,12 @@
         }
       }
     },
-    "4. Enable Automation and Accessibility permissions on the System Preferences > Security & Privacy > Accessibility for Outer Spaces (Might be prompted on the first time switching spaces)" : {
+    "4. %@ Allow Automation for System Events when prompted." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4. Autorize Outer Spaces em Automação e Acessibilidade em Ajustes do Sistema > Segurança e Privacidade para Outer Spaces (Poderá ser solicitado na primeira troca de spaces)"
+            "value" : "4. %@ Quando solicitado, permita a Automação para o System Events."
           }
         }
       }
