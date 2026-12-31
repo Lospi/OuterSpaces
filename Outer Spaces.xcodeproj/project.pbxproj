@@ -528,7 +528,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "dev.lospi.Outer-Spaces.Tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Outer Spaces.app/Contents/MacOS/Outer Spaces";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Outer Spaces Dev.app/Contents/MacOS/Outer Spaces Dev";
 				TEST_TARGET_NAME = "Outer Spaces";
 			};
 			name = Debug;
@@ -709,7 +709,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Outer-Spaces-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Outer Spaces";
+				INFOPLIST_KEY_CFBundleDisplayName = "Outer Spaces Dev";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSAppleEventsUsageDescription = "This application requires AppleEvents to switch Spaces";
@@ -721,8 +721,9 @@
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MARKETING_VERSION = 2.1.1;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = "dev.lospi.Outer-Spaces";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.lospi.Outer-Spaces.Development";
+				PRODUCT_MODULE_NAME = Outer_Spaces;
+				PRODUCT_NAME = "Outer Spaces Dev";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "Outer Spaces/OuterSpaces-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;

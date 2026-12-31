@@ -44,6 +44,19 @@ struct FocusSwitchingTests {
         #expect(handler.showingPermissionAlert == false)
     }
 
+    @Test("Debug builds keep the release app's settings and updates isolated")
+    func developmentIdentity() {
+        #if DEBUG
+        #expect(Bundle.main.bundleIdentifier == "dev.lospi.Outer-Spaces.Development")
+        #expect(Constants.StorageKeys.suiteName == "dev.Lospi.OuterSpaces.Development")
+        #expect(!Constants.AppInfo.supportsUpdates)
+        #else
+        #expect(Bundle.main.bundleIdentifier == "dev.lospi.Outer-Spaces")
+        #expect(Constants.StorageKeys.suiteName == "dev.Lospi.OuterSpaces")
+        #expect(Constants.AppInfo.supportsUpdates)
+        #endif
+    }
+
     @Test("Automation denial prevents sending a key")
     func automationDenied() async {
         let current = snapshot()

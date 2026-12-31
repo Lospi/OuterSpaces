@@ -204,9 +204,11 @@ struct GeneralSettingsView: View {
             }
         }
         
-        SettingsSection(title: "Updates") {
-            UpdateView(updater: updater)
-                .frame(height: 30)
+        if Constants.AppInfo.supportsUpdates {
+            SettingsSection(title: "Updates") {
+                UpdateView(updater: updater)
+                    .frame(height: 30)
+            }
         }
     }
 }
