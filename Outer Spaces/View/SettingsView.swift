@@ -80,6 +80,9 @@ struct SettingsView: View {
         }
         .withAccessibilityPermissionHandling()
         .onAppear { permissionHandler.checkAccessibilityPermission() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            permissionHandler.checkAccessibilityPermission()
+        }
         .frame(width: 600, height: 500)
         .sheet(isPresented: $isDisplayingShortcutsPanel) {
             ShortcutsPanel(isPresented: $isDisplayingShortcutsPanel)
@@ -157,8 +160,14 @@ struct GeneralSettingsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Accessibility")
-                            .font(.subheadline.weight(.medium))
+                        Group {
+                            if SpaceControlPermission.requiresSystemControl {
+                                Text("System & App Protection Override")
+                            } else {
+                                Text("Accessibility")
+                            }
+                        }
+                        .font(.subheadline.weight(.medium))
 
                         Text("Required for switching between spaces")
                             .font(.caption)
