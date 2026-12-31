@@ -43,7 +43,7 @@ Just drag the .app to the Application folder using the .dmg file.
 
 ## Permission Request
 
-Outer Spaces requires two permissions: Accessibility and Automation. Make sure to enable both permissions within Privacy and Security on your macOS settings.
+Allow Outer Spaces to control **System Events** under **Automation** and to send desktop shortcuts in **System Settings → Privacy & Security**. On macOS 27.3, the latter setting is **System & App Protection Override**. On macOS 15, it is **Accessibility**. See the [permission setup steps](#building-and-validating-focus-switching) below.
 
 <div>
 <img
@@ -69,26 +69,19 @@ This README file was heavily inspired by [Reminders MenuBar repository](https://
 
 ## Building and validating Focus switching
 
-Use a stable build location outside temporary directories, and keep the signing identity consistent with the app whose privacy permissions you granted. During acceptance, TCC logged a stored Developer ID requirement rejecting an Apple Development-signed build with the same bundle ID. An off/on toggle retained that old requirement. The same source signed with the project's Developer ID identity was recognized as authorized. This reproduces a local signing mismatch, not necessarily the historical cause of issue #8.
+The Xcode Debug configuration builds **Outer Spaces Dev** (`dev.lospi.Outer-Spaces.Development`). It has its own macOS permissions, preferences, presets and Focus filter. Sparkle updates are disabled in Debug. Release keeps the original **Outer Spaces** identity, existing presets and update feed. If you previously ran Debug under the release identity, recreate your test presets and select the Dev filter. Your original presets stay with the release app.
 
-If using development signing, explicitly grant that exact development app after removing its stale entry through System Settings. If testing against the existing distributed app's grant, use the project's matching Developer ID identity. Do not broadly reset privacy databases. Register and launch the exact stable app copy before granting permissions; TCC cannot attach a valid requirement when Launch Services cannot resolve the bundle.
-
-For a separate development permission setup, use the `Outer Spaces` scheme with a stable **Apple Development** signing identity
-and your own development team. Keep the same bundle identifier and build location
-between runs. A build with code signing disabled checks compilation only; it does
-not validate macOS privacy permissions or Focus-filter registration.
-
-1. Quit other copies of Outer Spaces before running the source build.
-2. Launch the exact `.app` built by Xcode. In Privacy & Security, grant that app
-   Accessibility and allow it to control **System Events** under Automation.
-   If a rebuilt or differently signed copy is denied, remove the stale app entry
-   and add the current build again. Do not reset all privacy permissions or disable SIP.
+1. Quit other copies. In Xcode, choose your team and use a stable **Apple Development** identity and build path. Launch the exact app you want to authorize. A permission granted to a Developer ID build may be rejected for a development build sharing its bundle ID. If the identity changes, remove only the stale entry for the affected copy and add it again.
+2. In **System Settings → Privacy & Security**, select the app you just launched.
+   - On **macOS 27.3**, open **System & App Protection Override** and use **+** to select the app. Desktop shortcuts need Mac-wide control. Review the privacy implications before granting this broad permission. In testing, access limited to System Events passed the basic Accessibility check but macOS blocked the shortcut to the Dock.
+   - On older systems such as **macOS 15**, enable the app in **Accessibility**.
+   - Allow the same app to control **System Events** under **Automation** when prompted. There is no need to reset the privacy database or disable SIP.
 3. Enable the Mission Control shortcuts for the desktops in the preset. The app
    uses Control+1…9 for Desktop 1…9, Control+Option+0 for Desktop 10, and
    Control+Option+1…9 for Desktop 11…19. Configure these exact combinations for
    desktops beyond 9; remapped or disabled shortcuts cannot be inferred automatically.
 4. Refresh Spaces, create a preset, and select it in System Settings → Focus →
-   Focus Filters → Outer Spaces. If the app identity changed, reselect its filter.
+   Focus Filters → **Outer Spaces Dev** (Debug) or **Outer Spaces** (Release). If the app identity changed, reselect its filter.
 5. Check a manual desktop switch, then toggle the configured Focus. Test permission
    denial and recovery separately for Accessibility and Automation. An accepted
    keyboard event now counts as success only after the target desktop is observed.
