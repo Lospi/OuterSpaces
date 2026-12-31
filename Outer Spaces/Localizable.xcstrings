@@ -1,6 +1,316 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+  "System Events could not be found.": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "O System Events não foi encontrado."
+        }
+      }
+    }
+  },
+  "Automation preflight failed.": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "A verificação de automação falhou."
+        }
+      }
+    }
+  },
+  "Automatically return to Focus Spaces": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Voltar automaticamente às mesas do Foco"
+        }
+      }
+    }
+  },
+  "Return after %lld minutes": {
+    "localizations": {
+      "en": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Return after %lld minute"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Return after %lld minutes"
+              }
+            }
+          }
+        }
+      },
+      "pt-BR": {
+        "variations": {
+          "plural": {
+            "one": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Voltar após %lld minuto"
+              }
+            },
+            "other": {
+              "stringUnit": {
+                "state": "translated",
+                "value": "Voltar após %lld minutos"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Return Now": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Voltar agora"
+        }
+      }
+    }
+  },
+  "Pause for This Focus": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Pausar neste Foco"
+        }
+      }
+    }
+  },
+  "Resume": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Retomar"
+        }
+      }
+    }
+  },
+  "On Focus Spaces": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Nas mesas do Foco"
+        }
+      }
+    }
+  },
+  "Returning soon": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Retornando em breve"
+        }
+      }
+    }
+  },
+  "Returning…": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Retornando…"
+        }
+      }
+    }
+  },
+  "Automatic return paused": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Retorno automático pausado"
+        }
+      }
+    }
+  },
+  "Waiting for Focus Spaces": {
+    "localizations": {
+      "pt-BR": {
+        "stringUnit": {
+          "state": "translated",
+          "value": "Aguardando as mesas do Foco"
+        }
+      }
+    }
+  },
+    "Only Desktop shortcuts 1–19 are supported." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somente atalhos para as Mesas 1–19 são compatíveis."
+          }
+        }
+      }
+    },
+    "A preset target is unavailable. Refresh Spaces and edit the preset." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uma mesa da predefinição está indisponível. Atualize as mesas e edite a predefinição."
+          }
+        }
+      }
+    },
+    "The current desktop layout could not be read." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler a disposição atual das mesas."
+          }
+        }
+      }
+    },
+    "Allow %@ in Privacy & Security → Accessibility." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita que %@ controle o Mac em Privacidade e Segurança → Acessibilidade."
+          }
+        }
+      }
+    },
+    "Allow %@ to control System Events in Privacy & Security → Automation." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permita que %@ controle o System Events em Privacidade e Segurança → Automação."
+          }
+        }
+      }
+    },
+    "The desktop did not change. Check the Mission Control keyboard shortcuts." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mesa não mudou. Verifique os atalhos de teclado do Mission Control."
+          }
+        }
+      }
+    },
+    "Stage Manager could not be updated." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível atualizar o Organizador Visual."
+          }
+        }
+      }
+    },
+    "In Privacy & Security → System & App Protection Override, allow %@ to control the entire Mac. App-specific access cannot switch desktops." : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em Privacidade e Segurança → Ignorar Proteção do Sistema e dos Apps, permita que %@ controle todo o Mac. O acesso a apps específicos não permite trocar de mesa."
+          }
+        }
+      }
+    },
+    "Open Privacy & Security" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Privacidade e Segurança"
+          }
+        }
+      }
+    },
+    "System & App Protection Override" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignorar Proteção do Sistema e dos Apps"
+          }
+        }
+      }
+    },
+    "Open Accessibility Settings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes de Acessibilidade"
+          }
+        }
+      }
+    },
+    "Allow Automation" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitir Automação"
+          }
+        }
+      }
+    },
+    "Open Keyboard Settings" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes de Teclado"
+          }
+        }
+      }
+    },
+    "Focus status unavailable" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estado do Foco indisponível"
+          }
+        }
+      }
+    },
+    "Switch to Desktop 10" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alternar para a Mesa 10"
+          }
+        }
+      }
+    },
+    "Switch to Desktop 11-19" : {
+      "localizations" : {
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alternar para as Mesas 11–19"
+          }
+        }
+      }
+    },
     "(%@)" : {
 
     },
@@ -47,12 +357,12 @@
         }
       }
     },
-    "4. Enable Automation and Accessibility permissions on the System Preferences > Security & Privacy > Accessibility for Outer Spaces (Might be prompted on the first time switching spaces)" : {
+    "4. %@ Allow Automation for System Events when prompted." : {
       "localizations" : {
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4. Autorize Outer Spaces em Automação e Acessibilidade em Ajustes do Sistema > Segurança e Privacidade para Outer Spaces (Poderá ser solicitado na primeira troca de spaces)"
+            "value" : "4. %@ Quando solicitado, permita a Automação para o System Events."
           }
         }
       }

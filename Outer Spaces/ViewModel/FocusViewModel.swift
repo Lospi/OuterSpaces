@@ -7,6 +7,7 @@
 
 import Foundation
 
+@MainActor
 class FocusViewModel: ObservableObject {
     @Published var availableFocusPresets: [Focus] = []
     @Published var selectedFocusPreset: Focus? = nil
@@ -63,8 +64,9 @@ class FocusViewModel: ObservableObject {
             }
         }
 
-        selectedFocusPreset = nil
-        editingFocus = false
+        if let id = selectedFocusPreset?.id {
+            selectedFocusPreset = availableFocusPresets.first { $0.id == id }
+        }
         saveFocusPresets()
     }
 
@@ -103,5 +105,14 @@ class FocusViewModel: ObservableObject {
 
     func doesFocusHasSpace(space: Space) -> Bool {
         return selectedFocusPreset?.spaces.contains(space) ?? false
+    }
+
+    func updateAutoReturn(_ settings: AutoReturnSettings) {
+        guard var selected = selectedFocusPreset,
+              let index = availableFocusPresets.firstIndex(where: { $0.id == selected.id }) else { return }
+        selected.autoReturn = settings
+        selectedFocusPreset = selected
+        availableFocusPresets[index].autoReturn = settings
+        saveFocusPresets()
     }
 }

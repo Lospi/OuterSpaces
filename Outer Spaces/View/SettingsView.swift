@@ -78,6 +78,11 @@ struct SettingsView: View {
                 .animation(.easeInOut, value: activeTab)
             }
         }
+        .withAccessibilityPermissionHandling()
+        .onAppear { permissionHandler.checkAccessibilityPermission() }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            permissionHandler.checkAccessibilityPermission()
+        }
         .frame(width: 600, height: 500)
         .sheet(isPresented: $isDisplayingShortcutsPanel) {
             ShortcutsPanel(isPresented: $isDisplayingShortcutsPanel)
@@ -155,8 +160,14 @@ struct GeneralSettingsView: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Accessibility")
-                            .font(.subheadline.weight(.medium))
+                        Group {
+                            if SpaceControlPermission.requiresSystemControl {
+                                Text("System & App Protection Override")
+                            } else {
+                                Text("Accessibility")
+                            }
+                        }
+                        .font(.subheadline.weight(.medium))
 
                         Text("Required for switching between spaces")
                             .font(.caption)
@@ -202,9 +213,11 @@ struct GeneralSettingsView: View {
             }
         }
         
-        SettingsSection(title: "Updates") {
-            UpdateView(updater: updater)
-                .frame(height: 30)
+        if Constants.AppInfo.supportsUpdates {
+            SettingsSection(title: "Updates") {
+                UpdateView(updater: updater)
+                    .frame(height: 30)
+            }
         }
     }
 }
@@ -472,7 +485,8 @@ struct ShortcutsPanel: View {
     
     let shortcuts = [
         ("Control + 1-9", "Switch to Desktop 1-9"),
-        ("Control + Option + 1-9", "Switch to Desktop 10-19"),
+        ("Control + Option + 0", "Switch to Desktop 10"),
+        ("Control + Option + 1-9", "Switch to Desktop 11-19"),
         ("Control + Command + F", "Toggle Stage Manager"),
         ("Control + Option + Command + S", "Refresh Spaces"),
         ("Control + Option + Command + P", "Create New Preset"),

@@ -17,6 +17,7 @@ struct AppMenuBar: View {
     @StateObject var focusViewModel: FocusViewModel
     @StateObject var spacesViewModel: SpacesViewModel
     @StateObject var focusStatusViewModel: FocusStatusViewModel
+    @ObservedObject var returnController: FocusReturnController
         
     // MARK: - State
 
@@ -81,6 +82,7 @@ struct AppMenuBar: View {
             .onAppear {
                 refreshSpaces()
             }
+            .withAccessibilityPermissionHandling()
             .padding()
     }
         
@@ -91,6 +93,8 @@ struct AppMenuBar: View {
         VStack(spacing: 16) {
             headerBar
                 
+            FocusReturnStatusView(controller: returnController)
+
             focusStatusBar
                 
             presetSelectionBar
@@ -104,10 +108,11 @@ struct AppMenuBar: View {
                 emptyStateView
             } else {
                 spacesGrid
+                    .frame(minHeight: 160)
             }
         }
         .frame(width: 400)
-        .frame(maxHeight: 500)
+        .frame(maxHeight: 700)
     }
         
     private var headerBar: some View {
@@ -250,6 +255,7 @@ struct AppMenuBar: View {
             }
                 
             if focusViewModel.editingFocus, let selectedPreset = focusViewModel.selectedFocusPreset {
+                AutoReturnPresetControls(focusViewModel: focusViewModel)
                 HStack {
                     Image(systemSymbol: .infoCircle)
                         .font(.caption)
